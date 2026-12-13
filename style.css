@@ -194,12 +194,12 @@ body {
   /* Bảng giá: chiếm hết bề ngang, chữ dễ đọc */
   .price-table,
   .coconut .price-table,
-  .soda .price-table { max-width: 100%; margin-left: 0; font-size: 0.95rem; }
+  .soda .price-table { max-width: 100%; margin-left: 0; font-size: 1.1rem; }
   .price-table td,
   .price-table th { padding: 3px 0; }
 
   /* Topping */
-  .topping-list { padding-left: 0; font-size: 1rem; }
+  .topping-list { padding-left: 0; font-size: 1.15rem; }
   .topping-list li { padding-right: 8px; }
 
   /* Liên hệ */
@@ -223,6 +223,9 @@ body {
     justify-self: end;
     width: 100%;
     text-align: right;
+
+    padding-top: 22px;     /* cách mép trên */
+    padding-right: 16px;   /* cách mép phải */
   }
   .menu .brand__logo {
     display: flex;
