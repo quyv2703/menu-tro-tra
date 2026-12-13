@@ -175,10 +175,12 @@ body {
     min-height: 0;
   }
 
-  /* Logo */
-  .brand { align-items: flex-start; }
-  .brand__name { font-size: 3.2rem; }
-  .brand__phone { text-align: left; font-size: 1rem; }
+  /* Logo: to hơn, nằm bên phải */
+  .brand { align-items: flex-end; }
+  .brand__logo { justify-content: flex-end; }
+  .brand__name { font-size: 4.6rem; }
+  .brand__deg { font-size: 1.6rem; }
+  .brand__phone { text-align: right; font-size: 1.05rem; }
 
   /* Tiêu đề */
   .title--marker,
@@ -207,7 +209,7 @@ body {
 /* ===== Điện thoại màn hình nhỏ (dưới 360px) ===== */
 @media (max-width: 360px) {
   .menu { padding: 20px 14px 28px; }
-  .brand__name { font-size: 2.8rem; }
+  .brand__name { font-size: 3.8rem; }
   .title--marker,
   .title--brush { font-size: 2rem; }
   .price-table { font-size: 0.88rem; }
