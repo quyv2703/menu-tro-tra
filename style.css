@@ -157,23 +157,58 @@ body {
   width: 70px;
 }
 
-/* ===== Mobile ===== */
+/* ===== Mobile: iPhone 13 (390px), Android 6.1"–6.7" (360–430px) ===== */
 @media (max-width: 640px) {
   .menu {
     grid-template-columns: 1fr;
     grid-template-areas:
       "brand"
       "tea"
+      "coconut"
       "yogurt"
-      "topping"
       "latte"
+      "soda"
+      "topping"
       "contact";
-    padding: 28px 20px;
+    padding: 24px 18px 32px;
+    row-gap: 28px;
     min-height: 0;
   }
-  .brand { justify-content: flex-start; }
+
+  /* Logo */
+  .brand { align-items: flex-start; }
+  .brand__name { font-size: 3.2rem; }
+  .brand__phone { text-align: left; font-size: 1rem; }
+
+  /* Tiêu đề */
+  .title--marker,
+  .title--brush { font-size: 2.3rem; }
   .tea .title,
+  .coconut .title,
   .topping .title,
-  .latte .title { margin-left: 0; }
-  .topping-list { padding-left: 0; }
+  .latte .title,
+  .soda .title { margin-left: 0; }
+
+  /* Bảng giá: chiếm hết bề ngang, chữ dễ đọc */
+  .price-table,
+  .coconut .price-table,
+  .soda .price-table { max-width: 100%; margin-left: 0; font-size: 0.95rem; }
+  .price-table td,
+  .price-table th { padding: 3px 0; }
+
+  /* Topping */
+  .topping-list { padding-left: 0; font-size: 1rem; }
+  .topping-list li { padding-right: 8px; }
+
+  /* Liên hệ */
+  .contact { font-size: 1rem; }
+}
+
+/* ===== Điện thoại màn hình nhỏ (dưới 360px) ===== */
+@media (max-width: 360px) {
+  .menu { padding: 20px 14px 28px; }
+  .brand__name { font-size: 2.8rem; }
+  .title--marker,
+  .title--brush { font-size: 2rem; }
+  .price-table { font-size: 0.88rem; }
 }
