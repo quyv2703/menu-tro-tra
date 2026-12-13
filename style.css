@@ -1,0 +1,179 @@
+/* ===== Biến màu & font ===== */
+:root {
+  --bg: #efe6d2;
+  --ink: #4a4528;          /* nâu olive đậm */
+  --font-body: "Baloo 2", system-ui, sans-serif;
+  --font-marker: "Permanent Marker", "Sriracha", cursive;
+  --font-brush: "Sriracha", "Permanent Marker", cursive;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #e9e6dd;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* ===== Khung menu (tỉ lệ giấy A4) ===== */
+.menu {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  min-height: 1080px;
+  padding: 48px 40px 40px;
+  background: var(--bg);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "tea     brand"
+    "tea     coconut"
+    "yogurt  latte"
+    "soda    topping "
+    "contact contact";
+  column-gap: 40px;
+  row-gap: 24px;
+}
+
+/* ===== Tiêu đề ===== */
+.title {
+  font-weight: 400;
+  color: var(--ink);
+  position: relative;
+  display: inline-block;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+/* gạch chân cọ dưới tiêu đề */
+.title::after {
+  content: "";
+  position: absolute;
+  left: 0; right: -6px; bottom: 0;
+  height: 5px;
+  background: var(--ink);
+  border-radius: 50% 40% 60% 30% / 100% 100% 60% 60%;
+  transform: rotate(-1deg);
+}
+.title--marker { font-family: var(--font-marker); font-size: 3rem; text-transform: uppercase; letter-spacing: 1px; }
+.title--brush  { font-family: var(--font-brush);  font-size: 2.8rem; }
+
+/* ===== Logo ===== */
+.brand {
+  grid-area: brand;
+  display: flex;
+  flex-direction: column;     /* xếp logo trên, số điện thoại dưới */
+  align-items: flex-end;      /* căn phải; đổi thành flex-start nếu muốn căn trái */
+  gap: 6px;
+}
+
+.brand__logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand__phone {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-align: left;
+}
+.brand__phone a { color: inherit; text-decoration: none; }
+.brand__name {
+  font-family: var(--font-marker);
+  font-weight: 400;
+  font-size: 4.2rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-align: left;
+}
+.brand__deg {
+  font-family: var(--font-marker);
+  font-size: 1.4rem;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* ===== Vị trí các khối ===== */
+.tea     { grid-area: tea; }
+.topping { grid-area: topping; align-self: center; }
+.yogurt  { grid-area: yogurt; align-self: end; }
+.latte   { grid-area: latte;  align-self: end; }
+
+.tea .title { margin-left: 56px; }
+.topping .title { margin-left: 24px; }
+.latte .title   { margin-left: 24px; }
+
+/* ===== Bảng giá ===== */
+.price-table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+.price-table th,
+.price-table td { padding: 1px 0; text-align: left; font-weight: 700; }
+
+/* Tea: 1 cột giá */
+.tea .price-table th:last-child,
+.tea .price-table td:last-child { text-align: center; width: 70px; }
+.tea .price-table { font-size: 0.9rem; }
+
+/* Sữa chua & Latte: 2 cột giá */
+.price-table--sizes th,
+.price-table--sizes td { text-align: center; }
+.price-table--sizes td:first-child,
+.price-table--sizes th:first-child { text-align: left; }
+.price-table--sizes .sep { width: 24px; }
+.price-table--sizes thead th { padding-bottom: 6px; }
+.price-table--sizes { font-size: 1rem; }
+.latte .price-table { font-size: 0.9rem; }
+
+/* ===== Topping ===== */
+.topping-list { list-style: none; font-size: 1.05rem; padding-left: 24px; }
+.topping-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 3px 24px 3px 0;
+}
+
+.soda .price-table th:last-child,
+.soda .price-table td:last-child {
+  text-align: center;
+  width: 70px;
+}
+.soda .price-table {
+  max-width: 300px;
+  font-size: 0.9rem;
+}
+.coconut { grid-area: coconut; align-self: center; }
+.topping { grid-area: topping; align-self: start; }
+
+.coconut .title { margin-left: 24px; }
+.coconut .price-table { max-width: 320px; margin-left: 24px; }
+
+/* Cột giá của Coconut căn giữa giống Tea */
+.coconut .price-table th:last-child,
+.coconut .price-table td:last-child {
+  text-align: center;
+  width: 70px;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 640px) {
+  .menu {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "brand"
+      "tea"
+      "yogurt"
+      "topping"
+      "latte"
+      "contact";
+    padding: 28px 20px;
+    min-height: 0;
+  }
+  .brand { justify-content: flex-start; }
+  .tea .title,
+  .topping .title,
+  .latte .title { margin-left: 0; }
+  .topping-list { padding-left: 0; }
+}
