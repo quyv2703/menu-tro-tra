@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Trọ Trà 5°c – Menu</title>
+  <title>Trọ Trà 5°c – Menu Noel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Permanent+Marker&family=Sriracha&display=swap" rel="stylesheet">
@@ -12,19 +12,49 @@
 <body>
   <main class="menu">
 
-   <!-- Logo -->
-<header class="brand">
-  <div class="brand__logo">
-    <span class="brand__deg">5°c</span>
-    <h1 class="brand__name">Tro<br>Tra</h1>
-  </div>
-  <p class="brand__phone">LH : <a href="tel:0981904707">098.190.4707</a></p>
-</header>
-    
+    <!-- Dây đèn nhấp nháy -->
+    <ul class="lights" aria-hidden="true">
+      <li></li><li></li><li></li><li></li><li></li><li></li>
+      <li></li><li></li><li></li><li></li><li></li><li></li>
+    </ul>
+
+    <!-- Logo + ông già Noel -->
+    <header class="brand">
+      <svg class="santa" viewBox="0 0 120 150" aria-hidden="true">
+        <!-- áo -->
+        <path d="M14 150 Q18 108 60 106 Q102 108 106 150Z" fill="#d62828"/>
+        <rect x="14" y="132" width="92" height="9" rx="4" fill="#fff"/>
+        <rect x="52" y="106" width="16" height="44" fill="#fff" opacity=".0"/>
+        <!-- mặt -->
+        <circle cx="60" cy="70" r="24" fill="#f7c9a1"/>
+        <circle cx="46" cy="76" r="5" fill="#f4978e" opacity=".55"/>
+        <circle cx="74" cy="76" r="5" fill="#f4978e" opacity=".55"/>
+        <!-- râu -->
+        <path d="M33 72 Q32 120 60 124 Q88 120 87 72 Q74 90 60 82 Q46 90 33 72Z" fill="#fff"/>
+        <ellipse cx="50" cy="81" rx="12" ry="6" fill="#fff"/>
+        <ellipse cx="70" cy="81" rx="12" ry="6" fill="#fff"/>
+        <!-- mắt, mũi -->
+        <circle cx="51" cy="65" r="2.6" fill="#2b2b2b"/>
+        <circle cx="69" cy="65" r="2.6" fill="#2b2b2b"/>
+        <path d="M45 58 Q51 54 56 58" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M64 58 Q69 54 75 58" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="60" cy="74" r="5" fill="#ef7b72"/>
+        <!-- mũ -->
+        <path d="M34 54 Q36 10 72 8 Q96 8 104 34 Q86 28 86 54Z" fill="#d62828"/>
+        <rect x="30" y="50" width="60" height="14" rx="7" fill="#fff"/>
+        <circle cx="104" cy="34" r="9" fill="#fff"/>
+      </svg>
+
+      <div class="brand__logo">
+        <span class="brand__deg">5°c</span>
+        <h1 class="brand__name"><span class="c-red">Tro</span><br><span class="c-green">Tra</span></h1>
+      </div>
+      <p class="brand__phone">LH : <a href="tel:0981904707">098.190.4707</a></p>
+    </header>
 
     <!-- TEA -->
     <section class="block tea">
-      <h2 class="title title--marker">Tea</h2>
+      <h2 class="title title--marker c-red">Tea</h2>
       <table class="price-table">
         <thead>
           <tr><th></th><th>1LIT3</th></tr>
@@ -41,7 +71,6 @@
           <tr><td>Lựu nha đam</td><td>39</td></tr>
           <tr><td>Táo đỏ long nhãn</td><td>40</td></tr>
           <tr><td>Xoài mít chanh dây</td><td>39</td></tr>
-        
           <tr><td>Đào mơ</td><td>37</td></tr>
           <tr><td>Măng cầu đào (Theo mùa)</td><td>40</td></tr>
           <tr><td>Dâu xoài thạch dừa</td><td>39</td></tr>
@@ -55,36 +84,25 @@
         </tbody>
       </table>
     </section>
+
     <!-- COCONUT -->
-<section class="block coconut">
-  <h2 class="title title--marker">Coconut</h2>
-  <table class="price-table">
-    <thead>
-      <tr><th></th><th>1LIT3</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Dừa tắc mít</td><td>31</td></tr>
-      <tr><td>Dừa tắc thơm</td><td>34</td></tr>
-      <tr><td>Dừa thơm mít</td><td>38</td></tr>
-    </tbody>
-  </table>
-</section>
-    <!-- TOPPING -->
-    <section class="block topping">
-      <h2 class="title title--marker">Topping</h2>
-      <ul class="topping-list">
-        <li><span>Nha đam</span><span>8</span></li>
-        <li><span>Thạch dừa</span><span>8</span></li>
-        <li><span>Thạch táo</span><span>8</span></li>
-        <li><span>Thạch nho</span><span>8</span></li>
-        <li><span>Trân châu caramel giòn</span><span>8</span></li>
-        <li><span>Trân châu olong giòn</span><span>8</span></li>
-      </ul>
+    <section class="block coconut">
+      <h2 class="title title--marker c-green">Coconut</h2>
+      <table class="price-table">
+        <thead>
+          <tr><th></th><th>1LIT3</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Dừa tắc mít</td><td>31</td></tr>
+          <tr><td>Dừa tắc thơm</td><td>34</td></tr>
+          <tr><td>Dừa thơm mít</td><td>38</td></tr>
+        </tbody>
+      </table>
     </section>
 
-    <!-- SỮA CHUA -->
+    <!-- YOGURT -->
     <section class="block yogurt">
-      <h2 class="title title--marker">YOGURT</h2>
+      <h2 class="title title--marker c-green">Yogurt</h2>
       <table class="price-table price-table--sizes">
         <thead>
           <tr><th></th><th>700ML</th><th class="sep">|</th><th>1LIT3</th></tr>
@@ -100,7 +118,7 @@
 
     <!-- LATTE -->
     <section class="block latte">
-      <h2 class="title title--marker">Latte</h2>
+      <h2 class="title title--marker c-red">Latte</h2>
       <table class="price-table price-table--sizes">
         <thead>
           <tr><th></th><th>700ML</th><th class="sep">|</th><th>1LIT3</th></tr>
@@ -115,29 +133,91 @@
       </table>
     </section>
 
-    <!-- FOOTER -->
-    
+    <!-- SODA -->
+    <section class="block soda">
+      <h2 class="title title--marker c-red">Soda</h2>
+      <table class="price-table">
+        <thead>
+          <tr><th></th><th>1LIT3</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>SODA ỔI</td><td>38</td></tr>
+          <tr><td>SODA VẢI</td><td>38</td></tr>
+          <tr><td>SODA ĐÀO</td><td>38</td></tr>
+          <tr><td>SODA XOÀI</td><td>38</td></tr>
+          <tr><td>SODA DƯA LƯỚI</td><td>38</td></tr>
+          <tr><td>SODA VIỆT QUỐC</td><td>38</td></tr>
+          <tr><td>SODA PHÚC BỒN TỬ</td><td>38</td></tr>
+        </tbody>
+      </table>
+    </section>
 
-   <!-- SODA -->
-<section class="block soda">
-  <h2 class="title title--marker">Soda</h2>
-  <table class="price-table">
-    <thead>
-      <tr><th></th><th>1LIT3</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>SODA ỔI</td><td>38</td></tr>
-      <tr><td>SODA VẢI</td><td>38</td></tr>
-      <tr><td>SODA ĐÀO</td><td>38</td></tr>
-      <tr><td>SODA XOÀI</td><td>38</td></tr>
-      <tr><td>SODA DƯA LƯỚI</td><td>38</td></tr>
-      <tr><td>SODA VIỆT QUỐC</td><td>38</td></tr>
-      <tr><td>SODA PHÚC BỒN TỬ</td><td>38</td></tr>
-    </tbody>
-  </table>
-</section>
-  </table>
-</section>
+    <!-- TOPPING -->
+    <section class="block topping">
+      <h2 class="title title--marker c-green">Topping</h2>
+      <ul class="topping-list">
+        <li><span>Nha đam</span><span>8</span></li>
+        <li><span>Thạch dừa</span><span>8</span></li>
+        <li><span>Thạch táo</span><span>8</span></li>
+        <li><span>Thạch nho</span><span>8</span></li>
+        <li><span>Trân châu caramel giòn</span><span>8</span></li>
+        <li><span>Trân châu olong giòn</span><span>8</span></li>
+      </ul>
+    </section>
+
+    <!-- CHÂN TRANG NOEL -->
+    <footer class="xmas">
+      <svg class="tree" viewBox="0 0 100 130" aria-hidden="true">
+        <polygon points="50,6 54,16 65,17 57,24 60,35 50,29 40,35 43,24 35,17 46,16" fill="#ffd23f"/>
+        <polygon points="50,18 78,56 22,56" fill="#2e9d4f"/>
+        <polygon points="50,38 86,86 14,86" fill="#23853f"/>
+        <polygon points="50,60 94,114 6,114" fill="#1b6e34"/>
+        <rect x="43" y="114" width="14" height="14" fill="#7a4a21"/>
+        <circle cx="50" cy="40" r="4" fill="#e63946"/>
+        <circle cx="40" cy="62" r="4" fill="#3b82f6"/>
+        <circle cx="62" cy="68" r="4" fill="#ffd23f"/>
+        <circle cx="30" cy="96" r="4.5" fill="#ff6fb5"/>
+        <circle cx="52" cy="88" r="4.5" fill="#e63946"/>
+        <circle cx="72" cy="100" r="4.5" fill="#ffd23f"/>
+        <circle cx="48" cy="106" r="4" fill="#3b82f6"/>
+      </svg>
+
+      <svg class="gift" viewBox="0 0 60 60" aria-hidden="true">
+        <rect x="6" y="26" width="48" height="30" rx="3" fill="#e63946"/>
+        <rect x="26" y="26" width="8" height="30" fill="#ffd23f"/>
+        <rect x="4" y="18" width="52" height="12" rx="3" fill="#b5121f"/>
+        <rect x="26" y="18" width="8" height="12" fill="#ffd23f"/>
+        <path d="M30 18 C16 2 6 14 30 18 C54 14 44 2 30 18Z" fill="#ffd23f"/>
+      </svg>
+
+      <div class="xmas__text">
+        <p class="xmas__title"><span class="c-red">Merry</span> <span class="c-green">Christmas</span></p>
+        <p class="xmas__sub">Giáng sinh an lành cùng Trọ Trà 5°c</p>
+      </div>
+
+      <svg class="gift gift--blue" viewBox="0 0 60 60" aria-hidden="true">
+        <rect x="6" y="26" width="48" height="30" rx="3" fill="#2f80ed"/>
+        <rect x="26" y="26" width="8" height="30" fill="#ffd23f"/>
+        <rect x="4" y="18" width="52" height="12" rx="3" fill="#1d5fbf"/>
+        <rect x="26" y="18" width="8" height="12" fill="#ffd23f"/>
+        <path d="M30 18 C16 2 6 14 30 18 C54 14 44 2 30 18Z" fill="#ffd23f"/>
+      </svg>
+
+      <svg class="tree" viewBox="0 0 100 130" aria-hidden="true">
+        <polygon points="50,6 54,16 65,17 57,24 60,35 50,29 40,35 43,24 35,17 46,16" fill="#ffd23f"/>
+        <polygon points="50,18 78,56 22,56" fill="#2e9d4f"/>
+        <polygon points="50,38 86,86 14,86" fill="#23853f"/>
+        <polygon points="50,60 94,114 6,114" fill="#1b6e34"/>
+        <rect x="43" y="114" width="14" height="14" fill="#7a4a21"/>
+        <circle cx="50" cy="40" r="4" fill="#3b82f6"/>
+        <circle cx="40" cy="62" r="4" fill="#e63946"/>
+        <circle cx="62" cy="68" r="4" fill="#ff6fb5"/>
+        <circle cx="30" cy="96" r="4.5" fill="#ffd23f"/>
+        <circle cx="52" cy="88" r="4.5" fill="#3b82f6"/>
+        <circle cx="72" cy="100" r="4.5" fill="#e63946"/>
+        <circle cx="48" cy="106" r="4" fill="#ff6fb5"/>
+      </svg>
+    </footer>
 
   </main>
 </body>

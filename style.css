@@ -1,86 +1,153 @@
 /* ===== Biến màu & font ===== */
 :root {
-  --bg: #efe6d2;
-  --ink: #4a4528;          /* nâu olive đậm */
+  --bg: #efe6d2;            /* kem đậm */
+  --ink: #3f3a1e;           /* nâu olive đậm cho chữ món */
+  --red: #c8102e;           /* đỏ Noel */
+  --green: #1f7a3d;         /* xanh thông */
+  --gold: #ffd23f;
   --font-body: "Baloo 2", system-ui, sans-serif;
   --font-marker: "Permanent Marker", "Sriracha", cursive;
-  --font-brush: "Sriracha", "Permanent Marker", cursive;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  background: #e9e6dd;
+  background: #0f4c2e;      /* nền xanh thông phía ngoài menu */
   color: var(--ink);
   font-family: var(--font-body);
   font-weight: 700;
   line-height: 1.25;
+  padding: 16px 0;
 }
 
-/* ===== Khung menu (tỉ lệ giấy A4) ===== */
+.c-red   { color: var(--red); }
+.c-green { color: var(--green); }
+
+/* ===== Khung menu ===== */
 .menu {
   position: relative;
+  overflow: hidden;
   max-width: 760px;
   margin: 0 auto;
   min-height: 1080px;
-  padding: 48px 40px 40px;
+  padding: 76px 40px 40px;
   background: var(--bg);
+  /* viền kẹo gậy đỏ trắng */
+  border: 12px solid;
+  border-image: repeating-linear-gradient(45deg, #d62828 0 14px, #fff 14px 28px) 12;
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-areas:
     "tea     brand"
     "tea     coconut"
     "yogurt  latte"
-    "soda    topping "
-    "contact contact";
+    "soda    topping"
+    "xmas    xmas";
   column-gap: 40px;
   row-gap: 24px;
+}
+.menu > * { position: relative; z-index: 1; }
+
+/* ===== Tuyết rơi (CSS thuần) ===== */
+.menu::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 25px 35px, rgba(130,180,220,.65) 0 3px, transparent 3.5px),
+    radial-gradient(circle at 110px 90px, rgba(130,180,220,.55) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 60px 150px, rgba(130,180,220,.7) 0 4px, transparent 4.5px);
+  background-size: 180px 180px, 140px 140px, 260px 260px;
+  animation: snow 14s linear infinite;
+}
+@keyframes snow {
+  to { background-position: 40px 180px, -30px 140px, 60px 260px; }
+}
+
+/* ===== Dây đèn nhấp nháy ===== */
+.menu > .lights {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 46px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  list-style: none;
+  padding: 0 6px;
+}
+.lights::before {
+  content: "";
+  position: absolute;
+  top: 8px; left: 0; right: 0;
+  height: 3px;
+  background: #2b2b2b;
+}
+.lights li {
+  position: relative;
+  width: 14px; height: 22px;
+  margin-top: 10px;
+  border-radius: 50% 50% 55% 55% / 40% 40% 60% 60%;
+  background: currentColor;
+  box-shadow: 0 0 10px 3px currentColor;
+  animation: twinkle 1.6s ease-in-out infinite;
+}
+.lights li::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: -5px;
+  width: 7px; height: 6px;
+  transform: translateX(-50%);
+  background: #444;
+  border-radius: 1px;
+}
+.lights li:nth-child(5n+1) { color: #e63946; }
+.lights li:nth-child(5n+2) { color: #ffd23f; }
+.lights li:nth-child(5n+3) { color: #2fbf71; }
+.lights li:nth-child(5n+4) { color: #3b82f6; }
+.lights li:nth-child(5n)   { color: #ff6fb5; }
+.lights li:nth-child(even) { animation-delay: .8s; }
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .4; }
 }
 
 /* ===== Tiêu đề ===== */
 .title {
   font-weight: 400;
-  color: var(--ink);
   position: relative;
   display: inline-block;
   padding-bottom: 8px;
   margin-bottom: 10px;
 }
-/* gạch chân cọ dưới tiêu đề */
+/* gạch chân cọ dưới tiêu đề (theo màu chữ) */
 .title::after {
   content: "";
   position: absolute;
   left: 0; right: -6px; bottom: 0;
   height: 5px;
-  background: var(--ink);
+  background: currentColor;
   border-radius: 50% 40% 60% 30% / 100% 100% 60% 60%;
   transform: rotate(-1deg);
 }
 .title--marker { font-family: var(--font-marker); font-size: 3rem; text-transform: uppercase; letter-spacing: 1px; }
-.title--brush  { font-family: var(--font-brush);  font-size: 2.8rem; }
 
 /* ===== Logo ===== */
 .brand {
   grid-area: brand;
+  position: relative;
   display: flex;
-  flex-direction: column;     /* xếp logo trên, số điện thoại dưới */
-  align-items: flex-end;      /* căn phải; đổi thành flex-start nếu muốn căn trái */
+  flex-direction: column;
+  align-items: flex-end;
   gap: 6px;
 }
-
 .brand__logo {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-
-.brand__phone {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 0.9rem;
-  text-align: left;
-}
-.brand__phone a { color: inherit; text-decoration: none; }
 .brand__name {
   font-family: var(--font-marker);
   font-weight: 400;
@@ -92,31 +159,62 @@ body {
 .brand__deg {
   font-family: var(--font-marker);
   font-size: 1.4rem;
+  color: var(--ink);
   writing-mode: vertical-rl;
   transform: rotate(180deg);
+}
+.brand__phone {
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-align: left;
+}
+.brand__phone a { color: inherit; text-decoration: none; }
+
+/* Ông già Noel nằm bên trái logo */
+.santa {
+  position: absolute;
+  left: 0; top: -6px;
+  width: 100px;
+  height: auto;
+  filter: drop-shadow(0 3px 3px rgba(0,0,0,.2));
 }
 
 /* ===== Vị trí các khối ===== */
 .tea     { grid-area: tea; }
-.topping { grid-area: topping; align-self: center; }
+.coconut { grid-area: coconut; align-self: center; }
 .yogurt  { grid-area: yogurt; align-self: end; }
 .latte   { grid-area: latte;  align-self: end; }
+.soda    { grid-area: soda; }
+.topping { grid-area: topping; align-self: start; }
 
-.tea .title { margin-left: 56px; }
-.topping .title { margin-left: 24px; }
+.tea .title     { margin-left: 56px; }
+.coconut .title,
+.topping .title,
 .latte .title   { margin-left: 24px; }
 
 /* ===== Bảng giá ===== */
 .price-table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 .price-table th,
 .price-table td { padding: 1px 0; text-align: left; font-weight: 700; }
+.price-table thead th { color: var(--green); }
+.price-table tbody tr { border-bottom: 1px dashed rgba(200,16,46,.28); }
+.price-table tbody tr:last-child { border-bottom: 0; }
+/* giá màu đỏ */
+.price-table td:not(:first-child) { color: var(--red); }
 
-/* Tea: 1 cột giá */
+/* Tea / Coconut / Soda: 1 cột giá */
 .tea .price-table th:last-child,
-.tea .price-table td:last-child { text-align: center; width: 70px; }
-.tea .price-table { font-size: 0.9rem; }
+.tea .price-table td:last-child,
+.coconut .price-table th:last-child,
+.coconut .price-table td:last-child,
+.soda .price-table th:last-child,
+.soda .price-table td:last-child { text-align: center; width: 70px; }
 
-/* Sữa chua & Latte: 2 cột giá */
+.tea .price-table { font-size: 0.9rem; }
+.coconut .price-table { max-width: 320px; margin-left: 24px; }
+.soda .price-table { max-width: 300px; font-size: 0.9rem; }
+
+/* Yogurt & Latte: 2 cột giá */
 .price-table--sizes th,
 .price-table--sizes td { text-align: center; }
 .price-table--sizes td:first-child,
@@ -133,32 +231,35 @@ body {
   justify-content: space-between;
   gap: 16px;
   padding: 3px 24px 3px 0;
+  border-bottom: 1px dashed rgba(200,16,46,.28);
 }
+.topping-list li:last-child { border-bottom: 0; }
+.topping-list li span:last-child { color: var(--red); }
 
-.soda .price-table th:last-child,
-.soda .price-table td:last-child {
-  text-align: center;
-  width: 70px;
+/* ===== Chân trang Noel ===== */
+.xmas {
+  grid-area: xmas;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 14px;
+  padding-top: 8px;
 }
-.soda .price-table {
-  max-width: 300px;
-  font-size: 0.9rem;
+.xmas .tree { width: 74px; height: auto; flex: none; }
+.xmas .gift { width: 48px; height: auto; flex: none; }
+.xmas__text { text-align: center; }
+.xmas__title {
+  font-family: var(--font-marker);
+  font-weight: 400;
+  font-size: 1.9rem;
+  line-height: 1.1;
 }
-.coconut { grid-area: coconut; align-self: center; }
-.topping { grid-area: topping; align-self: start; }
-
-.coconut .title { margin-left: 24px; }
-.coconut .price-table { max-width: 320px; margin-left: 24px; }
-
-/* Cột giá của Coconut căn giữa giống Tea */
-.coconut .price-table th:last-child,
-.coconut .price-table td:last-child {
-  text-align: center;
-  width: 70px;
-}
+.xmas__sub { font-size: 0.95rem; color: var(--ink); }
 
 /* ===== Mobile: iPhone 13 (390px), Android 6.1"–6.7" (360–430px) ===== */
 @media (max-width: 640px) {
+  body { padding: 0; }
+
   .menu {
     grid-template-columns: 1fr;
     grid-template-areas:
@@ -169,78 +270,67 @@ body {
       "latte"
       "soda"
       "topping"
-      "contact";
-    padding: 24px 18px 32px;
+      "xmas";
+    padding: 58px 14px 32px;
+    border-width: 10px;
+    border-image-slice: 10;
     row-gap: 28px;
     min-height: 0;
+    font-size: 1.5rem;
   }
 
-  /* Logo: to hơn, nằm bên phải */
-  .brand { align-items: flex-end; }
-  .brand__logo { justify-content: flex-end; }
-  .brand__name { font-size: 4.6rem; }
-  .brand__deg { font-size: 1.6rem; }
-  .brand__phone { text-align: right; font-size: 1.05rem; }
+  /* Logo bên phải, ông già Noel bên trái */
+  .menu .brand {
+    align-items: flex-end;
+    justify-self: end;
+    width: 100%;
+    text-align: right;
+    padding-top: 22px;
+    padding-right: 16px;
+  }
+  .menu .brand__logo { justify-content: flex-end; width: 100%; }
+  .menu .brand__name { font-size: 4.6rem; text-align: right; }
+  .menu .brand__deg  { font-size: 1.6rem; }
+  .menu .brand__phone { text-align: right; width: 100%; font-size: 1.05rem; }
+  .santa { top: 22px; width: 104px; }
 
   /* Tiêu đề */
-  .title--marker,
-  .title--brush { font-size: 2.3rem; }
+  .title--marker { font-size: 2.3rem; }
   .tea .title,
   .coconut .title,
   .topping .title,
   .latte .title,
   .soda .title { margin-left: 0; }
 
-  /* Bảng giá: chiếm hết bề ngang, chữ dễ đọc */
-  .price-table,
-  .coconut .price-table,
-  .soda .price-table { max-width: 100%; margin-left: 0; font-size: 1.1rem; }
+  /* Bảng giá: chiếm hết bề ngang */
+  .menu .price-table { max-width: 100%; margin-left: 0; font-size: 1.3rem; }
   .price-table td,
   .price-table th { padding: 3px 0; }
 
   /* Topping */
-  .topping-list { padding-left: 0; font-size: 1.15rem; }
+  .menu .topping-list { padding-left: 0; font-size: 1.3rem; }
   .topping-list li { padding-right: 8px; }
 
-  /* Liên hệ */
-  .contact { font-size: 1rem; }
+  /* Chân trang */
+  .xmas .tree { width: 64px; }
+  .xmas .gift { width: 40px; }
+  .xmas__title { font-size: 1.5rem; }
+  .xmas__sub { font-size: 0.8rem; }
 }
 
 /* ===== Điện thoại màn hình nhỏ (dưới 360px) ===== */
 @media (max-width: 360px) {
-  .menu { padding: 20px 14px 28px; }
-  .brand__name { font-size: 3.8rem; }
-  .title--marker,
-  .title--brush { font-size: 2rem; }
-  .price-table { font-size: 0.88rem; }
+  .menu { padding: 54px 10px 28px; }
+  .menu .brand__name { font-size: 3.8rem; }
+  .santa { width: 84px; }
+  .title--marker { font-size: 2rem; }
+  .menu .price-table,
+  .menu .topping-list { font-size: 1.1rem; }
+  .xmas .gift { display: none; }
 }
-/* ===== Logo bên phải trên mobile (đặt CUỐI FILE) ===== */
-@media (max-width: 640px) {
-  .menu .brand {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    justify-self: end;
-    width: 100%;
-    text-align: right;
 
-    padding-top: 22px;     /* cách mép trên */
-    padding-right: 16px;   /* cách mép phải */
-  }
-  .menu .brand__logo {
-    display: flex;
-    justify-content: flex-end;
-    width: 100%;
-  }
-  .menu .brand__name {
-    font-size: 4.6rem;
-    text-align: right;
-  }
-  .menu .brand__phone {
-    text-align: right;
-    width: 100%;
-  }
-  .menu { font-size: 1.5rem; }
-.menu .price-table,
-.menu .topping-list { font-size: 1.3rem; }
+/* ===== Tôn trọng người dùng tắt hiệu ứng chuyển động ===== */
+@media (prefers-reduced-motion: reduce) {
+  .menu::after,
+  .lights li { animation: none; }
 }
