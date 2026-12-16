@@ -261,7 +261,7 @@ body {
   body { padding: 0; }
 
   .menu {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "brand"
       "tea"
@@ -286,7 +286,7 @@ body {
     width: 100%;
     text-align: right;
     padding-top: 22px;
-    padding-right: 16px;
+    padding-right: 30px;
   }
   .menu .brand__logo { justify-content: flex-end; width: 100%; }
   .menu .brand__name { font-size: 4.6rem; text-align: right; }
