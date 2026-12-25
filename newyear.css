@@ -1,0 +1,72 @@
+/* ===== Happy New Year 2027 – nạp SAU style.css ===== */
+:root { --bg: rgba(20,12,52,.55); --ink: #fff6e0; --red: #ff5c8a; --green: #4ff2d0; }
+body { background: radial-gradient(ellipse at top, #35146b, #120a33 45%, #05030f) fixed #05030f; }
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.menu { z-index: 1; text-shadow: 0 1px 4px #05030f; border: 3px solid transparent; border-image: none; border-radius: 22px; }
+.menu::after, .menu > .lights, .santa { display: none; }
+
+/* viền ánh sáng chạy vòng quanh */
+@property --a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.menu::before {
+  content: ""; position: absolute; inset: -3px; padding: 3px; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from var(--a), #ffd23f, #ff5c8a, #7b5cff, #4ff2d0, #ffd23f);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: spin 5s linear infinite;
+}
+@keyframes spin { to { --a: 360deg; } }
+
+/* số 2027 nhảy sóng, ánh vàng */
+.year { position: absolute; left: 0; top: 0; display: flex; font: 400 4rem/1.2 var(--font-marker); text-shadow: none; }
+.year span {
+  color: transparent;
+  background: linear-gradient(110deg, #e0a100 30%, #fff7c2 48%, #ffd23f 62%, #e0a100 80%) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  filter: drop-shadow(0 0 10px rgba(255,210,63,.7));
+  animation: shine 3s linear infinite, bounce 1.8s ease-in-out infinite;
+}
+.year span:nth-child(2) { animation-delay: 0s, .15s; }
+.year span:nth-child(3) { animation-delay: 0s, .3s; }
+.year span:nth-child(4) { animation-delay: 0s, .45s; }
+@keyframes shine { to { background-position: -250% 0; } }
+@keyframes bounce { 50% { transform: translateY(-9px) rotate(-4deg); } }
+
+/* neon cho tên quán và tiêu đề */
+.brand__name span, .title { text-shadow: 0 0 6px currentColor, 0 0 18px currentColor; }
+.title { animation: neon 2.4s ease-in-out infinite alternate; }
+@keyframes neon { from { filter: brightness(.9); } to { filter: brightness(1.3); } }
+
+/* đếm ngược */
+.count { display: flex; gap: 6px; font-size: .75rem; }
+.count div { min-width: 50px; padding: 4px; text-align: center; border: 1px solid rgba(255,210,63,.6); border-radius: 10px; background: rgba(255,255,255,.07); }
+.count b { display: block; font-size: 1.5rem; color: var(--gold); }
+
+.price-table tbody tr:hover, .topping-list li:hover { background: rgba(255,210,63,.16); }
+
+.menu > .xmas { display: block; text-align: center; }
+.menu .xmas__title { font-size: 2.4rem; color: var(--gold); text-shadow: 0 0 8px #ff5c8a, 0 0 24px #ff5c8a; animation: pop 1.6s ease-in-out infinite; }
+@keyframes pop { 50% { transform: scale(1.06); } }
+
+@media (max-width: 640px) {
+  .menu { border-width: 3px; border-radius: 0; padding-top: 24px; }
+  .year { position: static; align-self: center; font-size: 5rem; }
+  .menu .brand { padding: 0; align-items: center; text-align: center; }
+  .menu .brand__logo { justify-content: center; }
+  .menu .brand__phone { text-align: center; }
+  .menu .xmas__title { font-size: 1.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+}
+
+/* ===== Tông đỏ – vàng năm mới ===== */
+:root { --red: #ffd23f; --green: #ffe9a8; --ink: #fff8e7; --bg: rgba(150,0,18,.5); }
+body { background: radial-gradient(ellipse at top, #d3121f, #8e0613 50%, #4a0209) fixed #4a0209; }
+.menu { text-shadow: 0 1px 4px #3d0006; }
+.menu::before { background: conic-gradient(from var(--a), #ffd23f, #fff3b0, #ff8a00, #ff2b2b, #ffd23f); }
+.price-table tbody tr, .topping-list li { border-bottom-color: rgba(255,210,63,.35); }
+.count div { border-color: #ffd23f; background: rgba(90,0,10,.55); }
+.menu .xmas__title { text-shadow: 0 0 8px #ff8a00, 0 0 24px #ff2b2b; }
+
+/* 2027 nằm riêng một hàng, không che logo */
+.menu .year { position: static; margin-bottom: 4px; }
