@@ -70,3 +70,53 @@ body { background: radial-gradient(ellipse at top, #d3121f, #8e0613 50%, #4a0209
 
 /* 2027 nằm riêng một hàng, không che logo */
 .menu .year { position: static; margin-bottom: 4px; }
+
+/* ===== Nền giấy Tết (vẽ bằng code) ===== */
+:root { --red: #c4161c; --green: #a8321f; --ink: #4a1a12; --gold: #b3161b; }
+.menu {
+  border: 0; border-radius: 0; text-shadow: none; padding-top: 250px; padding-bottom: 150px;
+  background:
+    radial-gradient(rgba(150,130,110,.22) .7px, transparent 1px) 0 0 / 11px 13px,
+    radial-gradient(rgba(150,130,110,.16) .8px, transparent 1.2px) 5px 7px / 17px 19px,
+    #f7f5f3;
+}
+.menu::before { display: none; }
+.menu > .deco { position: absolute; z-index: 0; pointer-events: none; }
+.deco svg { display: block; overflow: visible; }
+.deco.top { width: 320px; top: 0; left: calc(50% - 160px); }
+.deco.left { width: 250px; top: 0; left: 0; }
+.deco.right { width: 270px; top: 0; right: 0; }
+.deco.lace { left: 0; right: 0; bottom: 0; height: 130px; }
+.deco.fu { font: 700 4rem serif; color: rgba(214,150,90,.2); }
+
+.swing { animation: swing 3.2s ease-in-out infinite alternate; }
+@keyframes swing { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+.glow { animation: glow 1.1s ease-in-out infinite alternate; }
+@keyframes glow { from { opacity: .1; } to { opacity: .95; } }
+.flap { animation: flap 1.4s ease-in-out infinite alternate; }
+@keyframes flap { from { transform: scale(1,1) rotate(-5deg); } to { transform: scale(.82,.55) rotate(8deg); } }
+.breeze { transform-origin: 270px 0; animation: breeze 5s ease-in-out infinite alternate; }
+@keyframes breeze { to { transform: rotate(2.5deg); } }
+.bloom { animation: bloom 4s ease-in-out infinite alternate; }
+@keyframes bloom { to { transform: rotate(14deg) scale(1.06); } }
+.fall { animation: fall 7s linear infinite; }
+@keyframes fall { 0% { transform: translate(0,0) rotate(0); opacity: 0; } 15% { opacity: 1; } to { transform: translate(-60px,240px) rotate(420deg); opacity: 0; } }
+
+.price-table tbody tr, .topping-list li { border-bottom-color: rgba(182,58,42,.28); }
+.brand__name span, .title { text-shadow: none; }
+.title { animation: none; }
+.year span { background-image: linear-gradient(110deg, #b30f16 30%, #ffb020 48%, #e0261c 62%, #b30f16 80%); filter: none; }
+.count div { background: #fffaf2; border-color: #c4161c; }
+.menu .xmas__title { text-shadow: none; }
+#fx { z-index: 2; }
+
+@media (max-width: 640px) {
+  .menu { padding: 180px 16px 120px; }
+  .deco.top { width: 170px; left: calc(50% - 85px); }
+  .deco.left { width: 145px; }
+  .deco.right { width: 155px; }
+  .deco.lace { height: 100px; }
+}
+
+/* viền ngoài cùng màu nền */
+body { background: #f7f5f3; padding: 0; }
